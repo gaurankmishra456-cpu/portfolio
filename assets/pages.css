@@ -56,3 +56,51 @@ h1{margin:14px 0 0;font:400 clamp(2.6rem,6.4vw,5.6rem)/.92 Fraunces,Georgia,seri
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:40px;padding:18px 0 36px;border-top:1px solid var(--rule);color:var(--muted)}
 .foot nav{display:flex;flex-wrap:wrap;gap:10px 20px}.foot a:hover{color:var(--red)}
 @media(max-width:760px){.wrap{width:min(100% - 36px,640px)}.top{flex-direction:column;align-items:flex-start}.intro,.body,.band .wrap{grid-template-columns:1fr;gap:22px}.intro{padding:44px 0 32px}.svc{grid-template-columns:1fr;gap:14px}.facts{grid-template-columns:1fr 1fr}}
+
+/* Compact text sections so video leads (shared) */
+.make-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.make-grid .svc{display:block;padding:14px 0 0;border-top:1px solid var(--rule,#d8d3c4)}
+.make-grid .svc h3{margin:6px 0;font-size:.98rem;line-height:1.25}
+.make-grid .svc p{font-size:.84rem;line-height:1.45;max-width:none}
+.blk .steps{grid-template-columns:repeat(5,1fr);gap:12px}
+.blk .steps li{padding:12px 0 0;font-size:.84rem;line-height:1.45}
+.blk .steps li::before{display:block;margin:0 0 6px}
+.blk.cred .credits{display:grid;grid-template-columns:repeat(3,1fr);column-gap:22px}
+.blk.cred .credits li{padding:12px 0;font-size:.9rem}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 22px}
+.svc-grid .svc{display:block;padding:18px 0 4px}
+.svc-grid .svc h2{font-size:clamp(1.25rem,1.8vw,1.55rem);margin:6px 0 8px}
+.svc-grid .svc p{font-size:.86rem;line-height:1.45;max-width:none}
+.svc-grid .svc .ex{margin-top:10px}
+.svc-grid .svc .price{margin-top:6px}
+.svc-grid .svc ul{margin-top:10px}
+.svc-grid .svc li{padding:3px 0;border:0;font-size:.8rem;color:var(--ink-soft)}
+.lead-reels{padding:8px 0 34px}
+.lead-reels h2{margin:0 0 6px;font:400 clamp(1.5rem,2.6vw,2.1rem)/1.05 Fraunces,Georgia,serif;letter-spacing:-.03em}
+.lead-reels p{margin:0;color:var(--ink-soft)}
+.lead-reels .more-link{display:inline-block;margin-top:14px;font:.68rem "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid currentColor}
+@media(max-width:1000px){.make-grid,.svc-grid{grid-template-columns:repeat(2,1fr)}.blk .steps{grid-template-columns:repeat(3,1fr)}.blk.cred .credits{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.make-grid,.blk .steps{grid-template-columns:1fr 1fr}.svc-grid,.blk.cred .credits{grid-template-columns:1fr}}
+
+/* Reel grid + full-screen viewer (used with /assets/reels.js) */
+.reel-row{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:18px}
+@media(max-width:1000px){.reel-row{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:640px){.reel-row{grid-template-columns:repeat(2,1fr);gap:10px}}
+.reel{margin:0;position:relative;cursor:pointer}
+.reel video{width:100%;aspect-ratio:9/16;background:#0f0f0c;display:block;object-fit:cover;transition:filter .2s}
+.reel:hover video{filter:brightness(.85)}
+.reel figcaption{font:.68rem "DM Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#8a8a78);padding-top:8px}
+.reel .play{position:absolute;left:50%;top:calc(50% - 14px);transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:rgba(15,15,12,.55);border:1px solid rgba(255,255,255,.6);color:#fff;display:grid;place-items:center;pointer-events:none;backdrop-filter:blur(4px)}
+.reel .play svg{width:20px;height:20px;margin-left:3px}
+.rights{margin:14px 0 0;font:.64rem "DM Mono",monospace;letter-spacing:.04em;color:var(--muted,#8a8a78)}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,10,8,.94);display:none;align-items:center;justify-content:center}
+.lb.on{display:flex}
+.lb video{max-height:92vh;max-width:96vw;aspect-ratio:9/16;background:#000}
+.lb button{position:absolute;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;cursor:pointer;font:500 13px/1 Inter,system-ui,sans-serif;display:grid;place-items:center}
+.lb button:hover{background:rgba(255,255,255,.22)}
+.lb .x{top:16px;right:16px;width:44px;height:44px;font-size:22px}
+.lb .fs{top:16px;right:70px;height:44px;padding:0 16px}
+.lb .pv,.lb .nx{top:50%;transform:translateY(-50%);width:48px;height:48px;font-size:22px}
+.lb .pv{left:16px}.lb .nx{right:16px}
+.lb .cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#cfcabb;font:.7rem "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:640px){.lb .pv,.lb .nx{top:auto;bottom:40px;transform:none}.lb video{max-height:82vh}}

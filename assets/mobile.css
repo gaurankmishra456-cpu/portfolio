@@ -1,0 +1,45 @@
+/* Phone-friendly layer shared by every page. Desktop is untouched. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,video,iframe{max-width:100%}
+
+/* Menu button + full-screen phone menu (built by /assets/mobile.js) */
+.m-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:500 13px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;flex:none}
+.m-btn span{display:block;width:16px;height:1.5px;background:currentColor;box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor}
+.m-menu{position:fixed;inset:0;z-index:200;background:#f3f1ea;color:#16160f;display:none;flex-direction:column;padding:18px 22px 28px;overflow-y:auto}
+.m-menu.on{display:flex}
+.m-menu .m-top{display:flex;justify-content:space-between;align-items:center;min-height:52px;margin-bottom:18px}
+.m-menu .m-top b{font:400 1.25rem/1 Fraunces,Georgia,serif;letter-spacing:-.02em}
+.m-menu .m-x{width:48px;height:48px;border-radius:50%;border:1px solid #c9c3b2;background:none;font-size:26px;line-height:1;color:inherit;cursor:pointer}
+.m-menu nav{display:flex;flex-direction:column}
+.m-menu nav a{display:flex;align-items:center;min-height:56px;border-top:1px solid #d8d3c4;font:400 1.55rem/1.1 Fraunces,Georgia,serif;letter-spacing:-.02em;color:inherit;text-decoration:none}
+.m-menu nav a:last-child{border-bottom:1px solid #d8d3c4}
+.m-menu nav a[aria-current="page"]{color:#9a2b1e}
+.m-menu .m-cta{display:flex;gap:10px;margin-top:26px}
+.m-menu .m-cta a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;font:500 14px/1 Inter,system-ui,sans-serif;text-decoration:none}
+.m-menu .m-cta .wa{background:#1f7a4d;color:#fff}
+.m-menu .m-cta .mail{border:1px solid #16160f;color:#16160f}
+
+@media (max-width:760px){
+  .m-btn{display:inline-flex}
+  /* hide the crowded desktop link rows; the Menu button replaces them */
+  header.top nav,header.top>span,header.top>a.back,.hero__header .hero__nav,.hero__header .hero__mark{display:none!important}
+  header.top,.hero__header{display:flex!important;align-items:center;justify-content:space-between;gap:14px}
+  header.top,.hero__header{flex-direction:row!important;flex-wrap:nowrap!important}
+  header.top>.brand,header.top>.name,.hero__header>.hero__identity{flex:1 1 auto;min-width:0;width:auto!important}
+
+  /* readable small text: mono labels, captions, buttons, footers */
+  small,.label,.crumbs,nav.crumbs,figcaption,.rights,dt,.mono,.ex,.price,.eyebrow,.hero__role,.section-label,
+  .hero__details p,.hero__controls span,.project-type,.social-links a,.contact-form button,
+  .text-link,.back,.number,.watch,.date,.read,.sound-toggle,.svc .n,.reel figcaption,footer,footer a,footer span,.btn,a.btn{font-size:12px!important;line-height:1.5}
+  .hero__role{max-width:24ch}
+
+  /* comfortable tap targets */
+  .btn,a.btn,.text-link,.watch,.read,.sound-toggle{display:inline-flex;align-items:center;min-height:44px}
+  footer a,.social-links a{display:inline-block;padding:10px 0}
+  .contact-form button{min-height:48px}
+  nav.crumbs a{display:inline-block;padding:10px 0}
+  details summary{padding:12px 0;min-height:44px}
+  input,select,textarea{font-size:16px!important;min-height:46px}
+  textarea{min-height:120px}
+  button[type="submit"],input[type="submit"]{min-height:48px}
+}
