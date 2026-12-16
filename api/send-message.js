@@ -40,10 +40,10 @@ export default async function handler(req, res) {
     const extrasHtml = extras.map(([k, v]) => `<p><strong>${k}:</strong> ${v}</p>`).join('');
     const cleanProject = extras.find(([k]) => k === 'Project');
 
-    await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: 'Portfolio Site <site@lallanchitra.com>',
       to: 'gaurank@lallanchitra.com',
-      reply_to: cleanEmail,
+      replyTo: cleanEmail,
       subject: `New enquiry${cleanProject ? ' — ' + cleanProject[1] : ''} from ${cleanName} (lallanchitra.com)`,
       text: `Name: ${cleanName}\nEmail: ${cleanEmail}\n${extrasText}\n\nMessage:\n${cleanMessage}`,
       html: `
@@ -56,6 +56,12 @@ export default async function handler(req, res) {
         </div>
       `
     });
+
+    // Resend returns delivery problems here instead of throwing them.
+    if (error) {
+      console.error('send-message: Resend rejected the email:', error);
+      return res.status(502).json({ error: 'Failed to send message' });
+    }
 
     return res.status(200).json({ ok: true });
   } catch (err) {

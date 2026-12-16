@@ -1,3 +1,8 @@
+/* While a viewer or menu is open, everything behind it is inert, so keyboard and screen reader users stay inside it. */
+window.siteModal = function (el, on) {
+  [].forEach.call(document.body.children, function (c) { if (c !== el) c.inert = on; });
+};
+
 /* Phone menu shared by every page: adds a Menu button to the header and a full-screen link list. */
 (function () {
   var header = document.querySelector('header.top, .hero__header');
@@ -47,12 +52,14 @@
     menu.classList.add('on');
     btn.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
+    window.siteModal(menu, true);
     x.focus();
   }
   function close() {
     menu.classList.remove('on');
     btn.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
+    window.siteModal(menu, false);
     btn.focus();
   }
   btn.addEventListener('click', open);

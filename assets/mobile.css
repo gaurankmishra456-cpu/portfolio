@@ -43,3 +43,13 @@ img,video,iframe{max-width:100%}
   textarea{min-height:120px}
   button[type="submit"],input[type="submit"]{min-height:48px}
 }
+
+/* Accessibility layer shared by every page */
+.skip{position:absolute;left:12px;top:-80px;z-index:300;padding:14px 20px;background:#16160f;color:#fff;font:500 15px/1 Inter,system-ui,sans-serif;border-radius:0 0 8px 8px}
+.skip:focus{top:0;outline:3px solid #fff;outline-offset:-6px}
+#main:focus{outline:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media (max-width:760px){footer.foot,footer.footer,main>footer{padding-bottom:88px!important}}

@@ -39,12 +39,14 @@
     box.classList.add('on');
     document.body.style.overflow = 'hidden';
     show(k);
+    if (window.siteModal) window.siteModal(box, true);
     box.querySelector('.flb-x').focus();
   }
   function close() {
     frame.innerHTML = '';
     box.classList.remove('on');
     document.body.style.overflow = '';
+    if (window.siteModal) window.siteModal(box, false);
     if (last) last.focus();
   }
 
