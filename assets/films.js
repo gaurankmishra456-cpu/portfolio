@@ -1,6 +1,6 @@
-/* Film tiles: tap a tile with data-yt or data-drive to watch it in a full-screen 16:9 viewer. */
+/* Film tiles: tap a tile with data-yt, data-drive or data-list (YouTube playlist) to watch it in a full-screen 16:9 viewer. */
 (function () {
-  var tiles = [].slice.call(document.querySelectorAll('.film[data-yt], .film[data-drive]'));
+  var tiles = [].slice.call(document.querySelectorAll('.film[data-yt], .film[data-drive], .film[data-list]'));
   if (!tiles.length) return;
 
   var box = document.createElement('div');
@@ -18,10 +18,13 @@
 
   function show(k) {
     i = (k + tiles.length) % tiles.length;
-    var t = tiles[i], yt = t.getAttribute('data-yt'), dr = t.getAttribute('data-drive'), src, href, label;
+    var t = tiles[i], yt = t.getAttribute('data-yt'), dr = t.getAttribute('data-drive'), pl = t.getAttribute('data-list'), src, href, label;
     if (yt) {
       src = 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&rel=0&playsinline=1';
       href = 'https://youtu.be/' + yt; label = 'Open on YouTube ↗';
+    } else if (pl) {
+      src = 'https://www.youtube-nocookie.com/embed/videoseries?list=' + pl + '&autoplay=1&rel=0&playsinline=1';
+      href = 'https://www.youtube.com/playlist?list=' + pl; label = 'All episodes on YouTube ↗';
     } else {
       src = 'https://drive.google.com/file/d/' + dr + '/preview';
       href = 'https://drive.google.com/file/d/' + dr + '/view'; label = 'Open in Google Drive ↗';

@@ -7,6 +7,7 @@
   var links = [
     ['/', 'Home'],
     ['/#archive', 'Work'],
+    ['/films.html', 'Films'],
     ['/services.html', 'Services'],
     ['/interior-design-films.html', 'Interior & design films'],
     ['/ngo-documentary-films.html', 'NGO films'],
