@@ -289,6 +289,7 @@
     .about { color: var(--cream); background: var(--dark); }
     .about__grid { display: grid; grid-template-columns: 1fr 1fr; }
     .about__image { min-height: 620px; background: #242424 url("photography/web/portrait-900.jpg") center / cover no-repeat; filter: grayscale(1) contrast(1.08); }
+    .about__image--mother { background-image: url("photography/web/mother-and-child.jpg"); background-position: center 40%; }
     .about__copy { display: flex; flex-direction: column; justify-content: center; padding: 70px clamp(28px, 7vw, 120px); }
     .about__copy .section-label { color: #aaa69d; }
     .about__copy h2 { margin: 15px 0 28px; }
@@ -503,7 +504,7 @@
 
     <section class="about" id="about">
       <div class="about__grid">
-        <div class="about__image" role="img" aria-label="Portrait photography by Gaurank Mishra"></div>
+        <div class="about__image about__image--mother" role="img" aria-label="A mother in a printed veil holds her baby, photographed by Gaurank Mishra"></div>
         <div class="about__copy">
           <span class="section-label">About</span>
           <h2>People first. Story always.</h2>
