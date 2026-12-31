@@ -286,6 +286,22 @@
     .work-row .count { justify-self: end; color: var(--muted); }
 
     /* About and contact */
+    /* Already have footage */
+    .footage { padding: 84px 0 30px; }
+    .footage h2 { max-width: 14ch; margin: 0; font-family: Fraunces, Georgia, serif; font-size: clamp(2.1rem, 4.2vw, 4.6rem); font-weight: 400; letter-spacing: -.055em; line-height: .98; }
+    .footage__head { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px 56px; align-items: end; }
+    .footage__head p { max-width: 48ch; margin: 0; color: var(--ink-soft); font-size: 1.05rem; }
+    .footage__grid { display: grid; grid-template-columns: 1.028fr 1fr; gap: 34px; margin-top: 40px; }
+    .footage__grid img { display: block; width: 100%; height: 100%; object-fit: cover; background: #222; }
+    .footage__film { aspect-ratio: 16 / 9; }
+    .footage__reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .footage__reels img { aspect-ratio: 9 / 16; }
+    .footage h3 { margin: 18px 0 6px; font-family: Fraunces, Georgia, serif; font-size: 1.7rem; font-weight: 400; letter-spacing: -.03em; line-height: 1.1; }
+    .footage__grid p { max-width: 46ch; margin: 0; color: var(--ink-soft); }
+    .footage__cta { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; margin-top: 34px; }
+    .footage__btn { display: inline-flex; gap: 10px; align-items: center; min-height: 48px; padding: 0 22px; color: #fff; background: #1f7a4d; font-weight: 500; transition: background .2s ease; }
+    .footage__btn:hover { background: #17623d; }
+    @media (max-width: 760px) { .footage { padding: 60px 0 20px; } .footage__head, .footage__grid { grid-template-columns: 1fr; } .footage__grid { gap: 40px; } }
     .about { color: var(--cream); background: var(--dark); }
     .about__grid { display: grid; grid-template-columns: 1fr 1fr; }
     .about__image { min-height: 620px; background: #242424 url("photography/web/portrait-900.jpg") center / cover no-repeat; filter: grayscale(1) contrast(1.08); }
@@ -486,6 +502,33 @@
       </div>
     </section>
 
+    <section class="footage wrap" id="footage" aria-labelledby="footage-heading">
+      <div class="footage__head">
+        <h2 id="footage-heading">Already have the footage? I’ll edit it.</h2>
+        <p>Field visits, events, interviews, phone videos. If it’s sitting on a hard drive, send it to me. I work with NGOs, brands, creators and anyone with a story to finish.</p>
+      </div>
+      <div class="footage__grid">
+        <div>
+          <div class="footage__film"><img src="assets/guide/edit-field.jpg" alt="Women planting in a ploughed field, seen from above" loading="lazy" width="1280" height="720"></div>
+          <h3>Make it a film</h3>
+          <p>I find the story in what you’ve shot, then edit, grade, clean the sound and add subtitles.</p>
+        </div>
+        <div>
+          <div class="footage__reels">
+            <img src="assets/guide/edit-sewing.jpg" alt="A woman in pink at her sewing machine" loading="lazy" style="object-position:34% center">
+            <img src="assets/guide/edit-driver.jpg" alt="A woman driving a car" loading="lazy" style="object-position:84% center">
+            <img src="assets/guide/edit-hives.jpg" alt="Two women walking among bee boxes" loading="lazy" style="object-position:52% center">
+          </div>
+          <h3>Or turn it into reels</h3>
+          <p>Short vertical clips with a strong opening and captions, ready for Instagram, YouTube Shorts and LinkedIn.</p>
+        </div>
+      </div>
+      <div class="footage__cta">
+        <a class="footage__btn" href="https://wa.me/917303741997?text=Hi%20Gaurank%2C%20I%20have%20footage%20I%20would%20like%20you%20to%20edit.%20It%20is%20for%3A%20" target="_blank" rel="noopener" onclick="try{window.va&&window.va('event',{name:'footage_whatsapp_click'})}catch(e){}">Tell me what you have <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="#contact" data-need="Video editing / colour grading">Use the contact form <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
     <section class="more-work wrap" aria-labelledby="more-work-heading">
       <div class="more-work__head">
         <h2 id="more-work-heading">More from the archive</h2>
@@ -534,7 +577,7 @@
           <label><span class="visually-hidden">Your name</span><input name="name" type="text" placeholder="Your name" required></label>
           <label><span class="visually-hidden">Your email</span><input name="email" type="email" placeholder="Your email" required></label>
           <label><span class="visually-hidden">Phone or WhatsApp (optional)</span><input name="phone" type="tel" placeholder="Phone or WhatsApp (optional)" autocomplete="tel"></label>
-          <label><span class="visually-hidden">What do you need?</span><select name="project" required><option value="" disabled selected>What do you need?</option><option>Documentary film</option><option>Brand film / commercial</option><option>Event or concert film</option><option>Social reels</option><option>Video editing / colour grading</option><option>AI-assisted video</option><option>Workshop for our team</option><option>Something else</option></select></label>
+          <label><span class="visually-hidden">What do you need?</span><select name="project" required><option value="" disabled selected>What do you need?</option><option>Documentary film</option><option>Brand film / commercial</option><option>Event or concert film</option><option>Social reels</option><option>Video editing / colour grading</option><option>Reels from my footage</option><option>AI-assisted video</option><option>Workshop for our team</option><option>Something else</option></select></label>
           <label><span class="visually-hidden">Budget (approx.)</span><select name="budget"><option value="" disabled selected>Budget (approx.)</option><option>Under ₹50,000</option><option>₹50,000 – ₹1.5 lakh</option><option>₹1.5 – 5 lakh</option><option>₹5 lakh+</option><option>International / USD project</option><option>Not sure yet</option></select></label>
           <label><span class="visually-hidden">When do you need it?</span><select name="timeline"><option value="" disabled selected>When do you need it?</option><option>Within 2 weeks</option><option>In 1–2 months</option><option>In 3+ months</option><option>Just exploring</option></select></label>
           <label><span class="visually-hidden">How did you find me?</span><select name="source"><option value="" disabled selected>How did you find me?</option><option>Google search</option><option>Instagram</option><option>YouTube</option><option>LinkedIn</option><option>Upwork / Fiverr</option><option>Referral</option><option>Other</option></select></label>
@@ -552,6 +595,10 @@
   <script>
     const previewVideos = document.querySelectorAll(".project-media video");
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll("[data-need]").forEach((a) => a.addEventListener("click", () => {
+      const pick = document.querySelector('select[name="project"]');
+      if (pick) pick.value = a.dataset.need;
+    }));
     const heroVideo = document.querySelector(".hero__video");
     const heroPause = document.getElementById("hero-pause");
     const setHero = (play) => {
