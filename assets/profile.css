@@ -1,0 +1,16 @@
+/* Profile pages */
+.p-top{display:grid;grid-template-columns:minmax(260px,.8fr) 1.2fr;gap:64px;align-items:end;padding:44px 0 0}
+.p-photo{aspect-ratio:4/5;background:var(--paper-deep);display:grid;place-items:center;color:var(--muted);overflow:hidden}
+.p-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.p-top h1{font-size:clamp(2.8rem,7vw,6rem);line-height:.94}
+.p-role{margin:16px 0 0;font-size:1.15rem;color:var(--red)}
+.p-lead{margin:22px 0 0;max-width:46ch;font:400 clamp(1.25rem,1.9vw,1.6rem)/1.35 Fraunces,Georgia,serif;letter-spacing:-.015em}
+.p-sec{display:grid;grid-template-columns:minmax(260px,.8fr) 1.2fr;gap:64px;padding:76px 0 0}
+.p-sec h2{margin:0;font:400 clamp(1.8rem,3vw,2.6rem)/1.05 Fraunces,Georgia,serif;letter-spacing:-.04em}
+.p-sec p{margin:0 0 16px;max-width:60ch;color:var(--ink-soft);font-size:1.02rem}
+.p-list{margin:0;padding:0;list-style:none}
+.p-list li{padding:14px 0;border-top:1px solid var(--rule);color:var(--ink-soft)}
+.p-list b{display:block;color:var(--ink);font-weight:500}
+.p-sec a.in{text-decoration:underline;text-underline-offset:4px}
+.p-next{margin:84px 0 0}
+@media(max-width:760px){.p-top,.p-sec{grid-template-columns:1fr;gap:26px}.p-top{padding-top:24px}.p-sec{padding-top:56px}}
