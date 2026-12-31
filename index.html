@@ -157,13 +157,14 @@
     .hero__copy { margin-top: auto; margin-bottom: 66px; }
     .eyebrow { margin: 0 0 15px; color: #ff9c8a; }
     .hero h1 {
-      max-width: 8ch;
+      max-width: 17ch;
       margin: 0;
       font-family: Fraunces, Georgia, serif;
-      font-size: clamp(2.8rem, 6.25vw, 6.85rem);
+      font-size: clamp(2.6rem, min(5.2vw, 9.4vh), 5.6rem);
       font-weight: 300;
-      letter-spacing: -.065em;
-      line-height: .85;
+      letter-spacing: -.045em;
+      line-height: .98;
+      text-wrap: balance;
     }
     .hero__description {
       max-width: 52ch;
@@ -175,6 +176,14 @@
     .hero__details { display: flex; align-items: center; gap: 25px; margin-top: 30px; }
     .hero__details p { margin: 0; opacity: .76; }
     .hero__quote { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px; color: var(--ink); background: var(--cream); font-weight: 500; transition: color .2s ease, background .2s ease; }
+    .hero__quote--wa { color: #fff; background: #1f7a4d; }
+    .hero__clients { margin-top: 34px; }
+    .hero__clients p { margin: 0 0 6px; color: rgba(248,246,240,.8); font-size: .875rem; }
+    .hero__clients ul { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 0; padding: 0; list-style: none; font-family: Fraunces, Georgia, serif; font-size: 1.2rem; line-height: 1.35; }
+    .hero__film { margin: 24px 0 0; color: rgba(248,246,240,.88); font-size: .875rem; }
+    .hero__film a { text-decoration: underline; text-underline-offset: 4px; }
+    .hero__film a + a { margin-left: 12px; }
+    .hero__film a:hover { color: #ff9c8a; }
     .hero__quote:hover { color: var(--cream); background: var(--red); }
     .text-link {
       display: inline-flex;
@@ -327,9 +336,13 @@
       .hero__header { grid-template-columns: 1fr auto; gap: 20px; padding: 22px 0; }
       .hero__nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; gap: 12px 19px; }
       .hero__copy { margin-bottom: 108px; }
-      .hero h1 { font-size: clamp(2.75rem, 14.5vw, 4.7rem); }
+      .hero h1 { font-size: clamp(2.2rem, 10.6vw, 3.6rem); }
       .hero__description { max-width: 35ch; margin-top: 18px; }
-      .hero__details { flex-direction: column; align-items: flex-start; gap: 15px; margin-top: 24px; }
+      .hero__details { flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+      .hero__clients { margin-top: 26px; }
+      .hero__clients ul { gap: 2px 18px; font-size: 1.05rem; }
+      .hero__film a { display: inline-block; padding: 8px 0; }
+      .hero__film a + a { display: table; margin-left: 0; }
       .hero__controls { right: auto; left: 18px; bottom: 23px; }
       .project-media::after { right: auto; left: 12px; }
       .hero__video { object-position: 56% center; }
@@ -351,7 +364,7 @@
 <link rel="stylesheet" href="/assets/mobile.css">
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
-  <section class="hero" id="top" aria-label="Featured film">
+  <section class="hero" id="top" aria-label="Introduction">
     <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="assets/posters/hero.jpg" aria-hidden="true">
       <source src="assets/web/hero-720.mp4" type="video/mp4">
     </video>
@@ -377,15 +390,22 @@
     </header>
 
     <div class="hero__copy">
-      <p class="eyebrow">Now showing / Selected film</p>
-      <h1>Empty Spaces<br>in Memory</h1>
-      <p class="hero__description">A personal documentary about home, memory, and a village changing beneath the memories of those who lived there. A quiet conversation between a grandmother and grandson traces what is lost — and what stays — as the places we call home slowly disappear.</p>
+      <h1>Documentary films for NGOs and brands, shot across India.</h1>
       <div class="hero__details">
+        <a class="hero__quote hero__quote--wa" href="https://wa.me/917303741997?text=Hi%20Gaurank%2C%20I%20found%20you%20on%20lallanchitra.com%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" onclick="try{window.va&&window.va('event',{name:'whatsapp_click'})}catch(e){}">WhatsApp me <span aria-hidden="true">↗</span></a>
         <a class="hero__quote" href="#contact">Get a quote <span aria-hidden="true">→</span></a>
-        <p>38 min · Documentary · India</p>
-        <a class="text-link" href="https://www.youtube.com/watch?v=a8T8ckUZHls" target="_blank" rel="noopener">Watch film <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="work/empty-spaces-in-memory.html">About the film <span aria-hidden="true">→</span></a>
       </div>
+      <div class="hero__clients">
+        <p id="hero-clients">Films shot or edited for</p>
+        <ul aria-labelledby="hero-clients">
+          <li>YWCA of India</li>
+          <li>Azad Foundation</li>
+          <li>Sahaj</li>
+          <li>Government of Maharashtra &amp; Climate Group</li>
+          <li>Studio Vāstu</li>
+        </ul>
+      </div>
+      <p class="hero__film">Now showing: <a href="work/empty-spaces-in-memory.html">Empty Spaces in Memory</a>, 38 min <a href="https://www.youtube.com/watch?v=a8T8ckUZHls" target="_blank" rel="noopener">Watch film <span aria-hidden="true">↗</span></a></p>
     </div>
 
     <div class="hero__controls">
@@ -401,7 +421,7 @@
         <h2 id="showreel-heading">A minute of the work.</h2>
       </div>
       <div class="reel-embed"><video controls playsinline preload="none" poster="/assets/posters/showreel-2026.jpg?v=3" aria-label="Gaurank Mishra — documentary showreel 2026"><source src="/assets/web/showreel-2026-720.mp4" type="video/mp4"></video></div>
-      <p style="margin-top:18px"><a class="text-link" href="ngo-documentary-films.html">Films for NGOs, foundations &amp; CSR <span aria-hidden="true">→</span></a></p>
+      <p style="margin-top:18px"><a class="text-link" href="ngo-documentary-films.html">Films for NGOs, foundations &amp; CSR <span aria-hidden="true">→</span></a> &nbsp; <a class="text-link" href="workshops.html">Workshops for NGO teams <span aria-hidden="true">→</span></a></p>
     </section>
 
     <section class="archive wrap" id="archive">
@@ -513,7 +533,7 @@
           <label><span class="visually-hidden">Your name</span><input name="name" type="text" placeholder="Your name" required></label>
           <label><span class="visually-hidden">Your email</span><input name="email" type="email" placeholder="Your email" required></label>
           <label><span class="visually-hidden">Phone or WhatsApp (optional)</span><input name="phone" type="tel" placeholder="Phone or WhatsApp (optional)" autocomplete="tel"></label>
-          <label><span class="visually-hidden">What do you need?</span><select name="project" required><option value="" disabled selected>What do you need?</option><option>Documentary film</option><option>Brand film / commercial</option><option>Event or concert film</option><option>Social reels</option><option>Video editing / colour grading</option><option>AI-assisted video</option><option>Something else</option></select></label>
+          <label><span class="visually-hidden">What do you need?</span><select name="project" required><option value="" disabled selected>What do you need?</option><option>Documentary film</option><option>Brand film / commercial</option><option>Event or concert film</option><option>Social reels</option><option>Video editing / colour grading</option><option>AI-assisted video</option><option>Workshop for our team</option><option>Something else</option></select></label>
           <label><span class="visually-hidden">Budget (approx.)</span><select name="budget"><option value="" disabled selected>Budget (approx.)</option><option>Under ₹50,000</option><option>₹50,000 – ₹1.5 lakh</option><option>₹1.5 – 5 lakh</option><option>₹5 lakh+</option><option>International / USD project</option><option>Not sure yet</option></select></label>
           <label><span class="visually-hidden">When do you need it?</span><select name="timeline"><option value="" disabled selected>When do you need it?</option><option>Within 2 weeks</option><option>In 1–2 months</option><option>In 3+ months</option><option>Just exploring</option></select></label>
           <label><span class="visually-hidden">How did you find me?</span><select name="source"><option value="" disabled selected>How did you find me?</option><option>Google search</option><option>Instagram</option><option>YouTube</option><option>LinkedIn</option><option>Upwork / Fiverr</option><option>Referral</option><option>Other</option></select></label>
