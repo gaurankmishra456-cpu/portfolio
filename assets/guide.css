@@ -48,3 +48,5 @@ main .faq{margin-top:84px}
 .g-time{grid-template-columns:1fr;gap:24px}
 }
 .g-credit{margin:18px 0 0;color:var(--muted);font-size:.85rem}
+.g-still.side::before{background:linear-gradient(90deg,rgba(8,9,9,.78),rgba(8,9,9,.5) 38%,rgba(8,9,9,.06) 72%)}
+@media(max-width:760px){.g-still.side{align-items:flex-end}.g-still.side::before{background:linear-gradient(180deg,rgba(8,9,9,.04) 35%,rgba(8,9,9,.86) 82%)}.g-still.side .wrap{padding:0 0 30px}}
