@@ -177,6 +177,7 @@
     .hero__details p { margin: 0; opacity: .76; }
     .hero__quote { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px; color: var(--ink); background: var(--cream); font-weight: 500; transition: color .2s ease, background .2s ease; }
     .hero__quote--wa { color: #fff; background: #1f7a4d; }
+    .hero__quote--line { color: var(--cream); background: rgba(13,14,14,.35); box-shadow: inset 0 0 0 1px rgba(248,246,240,.75); }
     .hero__clients { margin-top: 34px; }
     .hero__clients p { margin: 0 0 6px; color: rgba(248,246,240,.8); font-size: .875rem; }
     .hero__clients ul { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 0; padding: 0; list-style: none; font-family: Fraunces, Georgia, serif; font-size: 1.2rem; line-height: 1.35; }
@@ -347,6 +348,8 @@
     .footer .legal { margin: 12px 0 0; text-transform: none; letter-spacing: .02em; line-height: 1.6; }
     .footer { padding: 18px 0 35px; border-top: 1px solid var(--rule); color: var(--muted); font-family: "DM Mono", monospace; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
 
+    .hero__nav a { white-space: nowrap; }
+    @media (min-width: 761px) and (max-width: 1260px) { .hero__nav a[href="#showreel"], .hero__nav a[href="photography.html"] { display: none; } }
     @media (max-width: 960px) { .hero__header { grid-template-columns: minmax(185px,1fr) auto; } .hero__mark { display: none; } }
     @media (max-width: 760px) {
       .hero__header, .hero__copy, .wrap { width: min(100% - 36px, 600px); }
@@ -398,6 +401,7 @@
         <a href="#archive">Work</a>
         <a href="films.html">Films</a>
         <a href="services.html">Services</a>
+        <a href="#footage">Edit my footage</a>
         <a href="ngo-documentary-films.html">NGO films</a>
         <a href="photography.html">Photography</a>
         <a href="#contact">Contact</a>
@@ -411,6 +415,7 @@
       <div class="hero__details">
         <a class="hero__quote hero__quote--wa" href="https://wa.me/917303741997?text=Hi%20Gaurank%2C%20I%20found%20you%20on%20lallanchitra.com%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" onclick="try{window.va&&window.va('event',{name:'whatsapp_click'})}catch(e){}">WhatsApp me <span aria-hidden="true">↗</span></a>
         <a class="hero__quote" href="#contact">Get a quote <span aria-hidden="true">→</span></a>
+        <a class="hero__quote hero__quote--line" href="#footage">Have footage? I’ll edit it <span aria-hidden="true">↓</span></a>
       </div>
       <div class="hero__clients">
         <p id="hero-clients">Films shot or edited for</p>
@@ -432,6 +437,33 @@
   </section>
 
   <main id="main" tabindex="-1">
+    <section class="footage wrap" id="footage" aria-labelledby="footage-heading">
+      <div class="footage__head">
+        <h2 id="footage-heading">Already have the footage? I’ll edit it.</h2>
+        <p>Field visits, events, interviews, phone videos. If it’s sitting on a hard drive, send it to me. I work with NGOs, brands, creators and anyone with a story to finish.</p>
+      </div>
+      <div class="footage__grid">
+        <div>
+          <div class="footage__film"><img src="assets/guide/edit-field.jpg" alt="Women planting in a ploughed field, seen from above" loading="lazy" width="1280" height="720"></div>
+          <h3>Make it a film</h3>
+          <p>I find the story in what you’ve shot, then edit, grade, clean the sound and add subtitles.</p>
+        </div>
+        <div>
+          <div class="footage__reels">
+            <img src="assets/guide/edit-sewing.jpg" alt="A woman in pink at her sewing machine" loading="lazy" style="object-position:34% center">
+            <img src="assets/guide/edit-driver.jpg" alt="A woman driving a car" loading="lazy" style="object-position:84% center">
+            <img src="assets/guide/edit-hives.jpg" alt="Two women walking among bee boxes" loading="lazy" style="object-position:52% center">
+          </div>
+          <h3>Or turn it into reels</h3>
+          <p>Short vertical clips with a strong opening and captions, ready for Instagram, YouTube Shorts and LinkedIn.</p>
+        </div>
+      </div>
+      <div class="footage__cta">
+        <a class="footage__btn" href="https://wa.me/917303741997?text=Hi%20Gaurank%2C%20I%20have%20footage%20I%20would%20like%20you%20to%20edit.%20It%20is%20for%3A%20" target="_blank" rel="noopener" onclick="try{window.va&&window.va('event',{name:'footage_whatsapp_click'})}catch(e){}">Tell me what you have <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="#contact" data-need="Video editing / colour grading">Use the contact form <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
     <section class="showreel wrap" id="showreel" aria-labelledby="showreel-heading">
       <div class="archive__head">
         <span class="section-label">Showreel / Documentary 2026</span>
@@ -499,33 +531,6 @@
             <p>A short visual study of place, objects, and the stories that make a home personal.</p>
           </div>
         </article>
-      </div>
-    </section>
-
-    <section class="footage wrap" id="footage" aria-labelledby="footage-heading">
-      <div class="footage__head">
-        <h2 id="footage-heading">Already have the footage? I’ll edit it.</h2>
-        <p>Field visits, events, interviews, phone videos. If it’s sitting on a hard drive, send it to me. I work with NGOs, brands, creators and anyone with a story to finish.</p>
-      </div>
-      <div class="footage__grid">
-        <div>
-          <div class="footage__film"><img src="assets/guide/edit-field.jpg" alt="Women planting in a ploughed field, seen from above" loading="lazy" width="1280" height="720"></div>
-          <h3>Make it a film</h3>
-          <p>I find the story in what you’ve shot, then edit, grade, clean the sound and add subtitles.</p>
-        </div>
-        <div>
-          <div class="footage__reels">
-            <img src="assets/guide/edit-sewing.jpg" alt="A woman in pink at her sewing machine" loading="lazy" style="object-position:34% center">
-            <img src="assets/guide/edit-driver.jpg" alt="A woman driving a car" loading="lazy" style="object-position:84% center">
-            <img src="assets/guide/edit-hives.jpg" alt="Two women walking among bee boxes" loading="lazy" style="object-position:52% center">
-          </div>
-          <h3>Or turn it into reels</h3>
-          <p>Short vertical clips with a strong opening and captions, ready for Instagram, YouTube Shorts and LinkedIn.</p>
-        </div>
-      </div>
-      <div class="footage__cta">
-        <a class="footage__btn" href="https://wa.me/917303741997?text=Hi%20Gaurank%2C%20I%20have%20footage%20I%20would%20like%20you%20to%20edit.%20It%20is%20for%3A%20" target="_blank" rel="noopener" onclick="try{window.va&&window.va('event',{name:'footage_whatsapp_click'})}catch(e){}">Tell me what you have <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="#contact" data-need="Video editing / colour grading">Use the contact form <span aria-hidden="true">→</span></a>
       </div>
     </section>
 

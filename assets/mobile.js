@@ -14,6 +14,7 @@ window.siteModal = function (el, on) {
     ['/#archive', 'Work'],
     ['/films.html', 'Films'],
     ['/services.html', 'Services'],
+    ['/#footage', 'Edit my footage'],
     ['/interior-design-films.html', 'Interior & design films'],
     ['/ngo-documentary-films.html', 'NGO films'],
     ['/workshops.html', 'Workshops'],
