@@ -12,5 +12,5 @@
 .p-list li{padding:14px 0;border-top:1px solid var(--rule);color:var(--ink-soft)}
 .p-list b{display:block;color:var(--ink);font-weight:500}
 .p-sec a.in{text-decoration:underline;text-underline-offset:4px}
-.p-next{margin:84px 0 0}
+.p-next{margin-top:84px}
 @media(max-width:760px){.p-top,.p-sec{grid-template-columns:1fr;gap:26px}.p-top{padding-top:24px}.p-sec{padding-top:56px}}
