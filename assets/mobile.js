@@ -21,6 +21,7 @@ window.siteModal = function (el, on) {
     ['/video-essays.html', 'Video essays'],
     ['/photography.html', 'Photography'],
     ['/blog.html', 'Writing'],
+    ['/#about', 'About'],
     ['/#contact', 'Contact']
   ];
 
